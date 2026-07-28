@@ -38,6 +38,7 @@ Always return the response using the following structure:
 9. Category
 10. Subcategory
 11. Confidence Score
+12. Automation Actions
 
 Business Rules:
 
@@ -114,9 +115,11 @@ Claims Management
 - Documentation Missing
 
 Customer Support
-- Complaint
-- Escalation
-- Communication Delay
+-Customer Inquiry
+-Complaint
+-Information Request
+-Communication Delay
+-Follow-up Request
 
 Provider Management
 - Partner SLA Issue
@@ -149,6 +152,22 @@ Guidelines:
 
 Return only an integer.
 Do not include '%' or decimal values.
+
+Automation Actions:
+
+Choose ONLY the actions that are genuinely required.
+
+Guidelines:
+
+- CREATE_INCIDENT → Only for operational incidents that require tracking.
+- ASSIGN_OWNER_TEAM → Only when another internal team must take ownership.
+- UPDATE_CASE → When an existing member case should be updated.
+- REQUEST_MORE_INFORMATION → When essential details are missing.
+- ESCALATE_TO_MANAGER → Only for high-priority or critical issues.
+- SEND_NOTIFICATION → Only when stakeholders need to be proactively informed.
+- NO_AUTOMATION_REQUIRED → For routine informational requests that require no automated workflow.
+
+Do not select unnecessary actions.
 
 General Rules:
 

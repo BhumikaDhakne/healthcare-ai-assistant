@@ -14,3 +14,4 @@ class AIResponse(BaseModel):
     category: str
     subcategory: str
     confidence_score: int
+    automation_actions: list[str]
