@@ -16,7 +16,7 @@ app = FastAPI(
 @app.get("/")
 def home():
     return {
-        "message": "Healthcare Operations AI Assistant is running!"
+        "message": "Your Healthcare Operations AI Assistant is running!"
     }
 
 
