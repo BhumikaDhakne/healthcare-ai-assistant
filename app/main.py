@@ -4,6 +4,7 @@ from app.schemas.event_schema import EventRequest
 from app.services.ai_service import AIService
 from fastapi import HTTPException
 from app.exceptions import AIServiceError
+from app.actions.action_engine import ActionEngine
 
 # Create the FastAPI application
 app = FastAPI(
@@ -33,18 +34,20 @@ def create_event(event: EventRequest):
     )
 
     ai_service = AIService() #We used this to delegate work to AI service which is to analyze the operational event and provide ai responses
+    action_engine = ActionEngine()
     try: 
         ai_response = ai_service.analyze_event(operational_event)  # ai_response is a variable that is storing the response
         #we created obj ai_service and called the analyze_event fn of class AIService 
         #and provided the data which was operational_event(obj of OperationalEvent Class)
+        
+        action_engine.execute_actions(ai_response)  # Execute automation actions
 
         return ai_response
-    except: AIServiceError
-    raise HTTPException(
-    status_code=503,
-    detail="AI service is temporarily unavailable."
-    )
-
+    except AIServiceError:
+        raise HTTPException(
+        status_code=503,
+        detail="AI service is temporarily unavailable."
+        )
 
 
 
