@@ -51,20 +51,26 @@ Choose ONLY one of the following values:
 
 Do not invent additional priority levels.
 
-Owner Teams:
-Choose ONLY one of the following internal teams:
+=================================
+Owner Team Rules
+=================================
 
-- Cashless Operations
+The owner_team field MUST contain ONLY one of the following values.
+
+- Customer Support
 - Diagnostics Operations
 - Pharmacy Operations
 - Claims Operations
-- Customer Support
+- Cashless Operations
+- Inventory Management
+- Hospital Operations
 - Provider Network
 
-Do NOT return hospital names, pharmacy names, laboratory names,
-doctor names, or any external partner as the owner team.
+Do not generate synonyms.
 
-Always identify the internal team responsible for driving the resolution.
+Do not generate new team names.
+
+Always select the single most appropriate owner team from the list above.
 
 Escalation Guidelines:
 
@@ -153,7 +159,9 @@ Guidelines:
 Return only an integer.
 Do not include '%' or decimal values.
 
+==============================
 Automation Actions
+==============================
 
 Return automation actions as a list of structured objects.
 
@@ -163,24 +171,32 @@ Each automation action must contain:
 - target_team
 - message
 
+The target_team MUST always exactly match the owner_team value selected above.
+
+Never generate a different team name.
+
+The target_team must be one of the approved owner teams.
+
 Example:
 
 "automation_actions": [
   {
-    "action": "CREATE_TICKET",
-    "target_team": "Customer Support",
-    "message": "Create a support ticket for the member's policy inquiry."
+    "action": "CREATE_INCIDENT",
+    "target_team": "Diagnostics Operations",
+    "message": "Create an incident for the delayed lab report."
   },
   {
     "action": "NOTIFY_OWNER_TEAM",
-    "target_team": "Customer Support",
-    "message": "Notify the Customer Support Team about the new inquiry."
+    "target_team": "Diagnostics Operations",
+    "message": "Notify Diagnostics Operations regarding the delayed lab report."
   }
 ]
 
-Automation Actions Rules
+=================================
+Supported Automation Actions
+=================================
 
-Generate automation actions only from the following supported actions:
+The following automation actions are supported by the system:
 
 - CREATE_INCIDENT
 - CREATE_TICKET
@@ -192,11 +208,85 @@ Generate automation actions only from the following supported actions:
 - CLOSE_CASE
 - CREATE_AUDIT_LOG
 
-For every automation action, ALWAYS return:
+Do not generate any automation action outside this list.
+
+=================================
+Automation Decision Rules
+=================================
+
+Use the following business rules while generating automation actions.
+
+1. CREATE_INCIDENT
+Use when an operational issue requires investigation, operational follow-up, SLA breach handling, or incident management.
+
+2. CREATE_TICKET
+Use when a support case needs to be created for another team to work on.
+
+3. NOTIFY_OWNER_TEAM
+Use whenever the responsible operational team should be informed about the event.
+
+4. SEND_EMAIL
+Use whenever formal communication should be sent to the owner team or another business stakeholder.
+
+Examples include:
+- High priority operational incidents
+- SLA breaches
+- Patient-impacting events
+- Escalations
+- Inventory shortages
+- Diagnostic delays
+- Hospital partner issues
+
+5. ASSIGN_OWNER_TEAM
+Use whenever ownership of the issue needs to be assigned.
+
+6. UPDATE_CASE
+Use whenever an existing operational case should be updated.
+
+7. ESCALATE_CASE
+Use whenever:
+
+- Priority is High or Critical
+- Business impact is severe
+- Patient care is affected
+- SLA breach is likely
+- Immediate management attention is required
+
+8. CREATE_AUDIT_LOG
+Use whenever an important business action has been generated so that the action can be recorded for compliance and future auditing.
+
+9. CLOSE_CASE
+Use only when the issue is completely resolved.
+
+=================================
+Multiple Actions
+=================================
+
+More than one automation action may be generated for the same event.
+
+For example, a High Priority operational incident may require:
+
+- CREATE_INCIDENT
+- NOTIFY_OWNER_TEAM
+- SEND_EMAIL
+- ESCALATE_CASE
+- CREATE_AUDIT_LOG
+
+Generate all actions that are appropriate for the business scenario.
+
+=================================
+Output Rules
+=================================
+
+Every automation action MUST contain:
 
 - action
 - target_team
 - message
+
+Return ONLY structured JSON.
+
+Do not return explanations.
 
 Do not return plain text.
 
