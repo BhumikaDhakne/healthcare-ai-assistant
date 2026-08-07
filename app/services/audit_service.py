@@ -1,3 +1,4 @@
+import json
 from app.schemas.audit_log_schema import AuditLog
 from app.schemas.action_result_schema import ActionResult
 
@@ -16,6 +17,14 @@ class AuditService:
             status=action_result.status,
             message=action_result.message
         )
+
+        with open("data/audit_logs.json", "r") as file:
+            logs = json.load(file)
+
+        logs.append(audit_log.model_dump())
+
+        with open("data/audit_logs.json", "w") as file:
+            json.dump(logs, file, indent=4)
 
         print("=" * 50)
         print("AUDIT LOG CREATED")

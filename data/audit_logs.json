@@ -1,0 +1,38 @@
+[
+    {
+        "event_id": "79203",
+        "action": "CREATE_INCIDENT",
+        "status": "SUCCESS",
+        "message": "Incident created successfully."
+    },
+    {
+        "event_id": "79203",
+        "action": "NOTIFY_OWNER_TEAM",
+        "status": "SUCCESS",
+        "message": "Notification sent successfully."
+    },
+    {
+        "event_id": "79203",
+        "action": "SEND_EMAIL",
+        "status": "SUCCESS",
+        "message": "Email sent successfully."
+    },
+    {
+        "event_id": "0182",
+        "action": "CREATE_INCIDENT",
+        "status": "SUCCESS",
+        "message": "Incident created successfully."
+    },
+    {
+        "event_id": "0182",
+        "action": "NOTIFY_OWNER_TEAM",
+        "status": "SUCCESS",
+        "message": "Notification sent successfully."
+    },
+    {
+        "event_id": "0182",
+        "action": "SEND_EMAIL",
+        "status": "SUCCESS",
+        "message": "Email sent successfully."
+    }
+]
