@@ -8,7 +8,7 @@ class DirectoryService:
 
     "Pharmacy Operations": "pharmacy@company.com",
 
-    "Claims Operations": "claims@company.com",
+    "Claims Operations": "juhidhakne23@gmail.com",
 
     "Cashless Operations": "cashless@company.com",
 
