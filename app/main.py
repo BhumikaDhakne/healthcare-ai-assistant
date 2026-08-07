@@ -41,7 +41,10 @@ def create_event(event: EventRequest):
         #we created obj ai_service and called the analyze_event fn of class AIService 
         #and provided the data which was operational_event(obj of OperationalEvent Class)
         
-        action_results = action_engine.execute_actions(ai_response)  # Execute automation actions
+        action_results = action_engine.execute_actions(
+                operational_event.event_id,
+                ai_response
+            )  # Execute automation actions
 
         return {
         "ai_response": ai_response,

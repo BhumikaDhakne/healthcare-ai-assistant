@@ -34,8 +34,6 @@ class EmailService:
                     os.getenv("EMAIL_ADDRESS"),
                     os.getenv("EMAIL_PASSWORD")
                 )
-                print("Email:", os.getenv("EMAIL_ADDRESS"))
-                print("Password Length:", len(os.getenv("EMAIL_PASSWORD")))
                 smtp.send_message(email)
 
             print("=" * 50)
