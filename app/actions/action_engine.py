@@ -19,10 +19,13 @@ class ActionEngine:
 
                 result = executor.execute(action)
                 results.append(result)
-                audit_service.log_action(
+                try:
+                    audit_service.log_action(
                     event_id,
                     result
-                    )
+                )
+                except Exception as e:
+                    print(f"Audit logging failed: {e}")
 
             else:
 

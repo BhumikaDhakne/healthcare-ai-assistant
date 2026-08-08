@@ -18,8 +18,12 @@ class AuditService:
             message=action_result.message
         )
 
-        with open("data/audit_logs.json", "r") as file:
-            logs = json.load(file)
+        try:
+            with open("data/audit_logs.json", "r") as file:
+                logs = json.load(file)
+
+        except (FileNotFoundError, json.JSONDecodeError):
+            logs = []
 
         logs.append(audit_log.model_dump())
 

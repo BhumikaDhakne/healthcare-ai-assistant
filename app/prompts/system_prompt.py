@@ -206,7 +206,6 @@ The following automation actions are supported by the system:
 - UPDATE_CASE
 - ESCALATE_CASE
 - CLOSE_CASE
-- CREATE_AUDIT_LOG
 
 Do not generate any automation action outside this list.
 
@@ -252,10 +251,7 @@ Use whenever:
 - SLA breach is likely
 - Immediate management attention is required
 
-8. CREATE_AUDIT_LOG
-Use whenever an important business action has been generated so that the action can be recorded for compliance and future auditing.
-
-9. CLOSE_CASE
+8. CLOSE_CASE
 Use only when the issue is completely resolved.
 
 =================================
@@ -270,7 +266,6 @@ For example, a High Priority operational incident may require:
 - NOTIFY_OWNER_TEAM
 - SEND_EMAIL
 - ESCALATE_CASE
-- CREATE_AUDIT_LOG
 
 Generate all actions that are appropriate for the business scenario.
 
