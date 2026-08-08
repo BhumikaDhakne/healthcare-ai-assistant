@@ -1,0 +1,282 @@
+LAB OPERATIONS SOP
+Healthcare Operations Copilot - Synthetic Demo SOP
+
+1. PURPOSE
+
+This SOP defines the operational workflow for handling laboratory test requests, network laboratory coordination, sample collection, report retrieval, and common member escalations.
+
+The purpose is to ensure that laboratory requests are confirmed, samples are collected, reports are received within expected timelines, and operational issues are appropriately resolved and communicated to the user.
+
+This document is synthetic demo data created for the Healthcare Operations AI Assistant portfolio project.
+
+
+2. LAB TEST REQUEST LIFECYCLE
+
+The standard laboratory request lifecycle consists of the following stages:
+
+1. User places a laboratory test request through the application.
+2. The request is received by the operations team.
+3. The request is coordinated with the appropriate network laboratory.
+4. The network laboratory confirms the appointment/request.
+5. The confirmation is recorded by the operations team.
+6. The sample collection appointment is monitored.
+7. Collection status is confirmed after the scheduled appointment time.
+8. The laboratory processes the sample and generates the report.
+9. Operations teams follow up with the network laboratory for the report.
+10. The report is received through the available communication channel.
+11. The report status is updated and the case is considered complete unless an issue or escalation remains open.
+
+
+3. NETWORK LABORATORY CONFIRMATION
+
+After receiving a laboratory request, the operations team coordinates with the applicable network laboratory.
+
+The laboratory may be contacted through:
+
+- Email
+- WhatsApp
+- Phone call
+- Laboratory portal
+
+The operations team follows up with the laboratory and obtains confirmation of the request or appointment.
+
+Once confirmation is received, the request should be marked as confirmed.
+
+If confirmation is not received, the operations team should investigate the reason with the network laboratory.
+
+
+4. CONFIRMATION NOT RECEIVED
+
+A user may raise an escalation when a laboratory request has been placed but confirmation has not yet been received.
+
+The operations team should:
+
+1. Check the request and appointment details.
+2. Contact the network laboratory.
+3. Identify the reason confirmation has not been provided.
+4. Determine whether the issue is operational or related to laboratory availability.
+5. If the laboratory cannot support the requested date, obtain an alternative/rescheduled date.
+6. Coordinate the revised date with the user.
+7. Update the request according to the confirmed/rescheduled appointment.
+
+Possible reasons for confirmation not being received include:
+
+- Operational issue at the laboratory.
+- Laboratory closed on the requested date.
+- Laboratory machine/equipment unavailable.
+- Technician unavailable.
+- Laboratory unable to support the requested appointment.
+- Other laboratory-side operational constraints.
+
+The operations team should communicate the confirmed or rescheduled appointment information to the user.
+
+
+5. SAMPLE COLLECTION OPERATIONS
+
+A separate operations team monitors laboratory sample collection.
+
+After the scheduled appointment time has passed, the collection team follows up on the appointment status.
+
+For home collection:
+
+1. The collection team checks whether the sample has been collected.
+2. If the sample has not been collected, the team contacts the network laboratory.
+3. The team determines the reason for the delay or missed collection.
+4. The user is informed about the current status and expected resolution.
+
+For centre visits:
+
+1. The team checks whether the user visited the centre.
+2. The appointment is marked according to the actual attendance and testing status.
+
+Possible collection statuses include:
+
+- Attended
+- Partially attended
+- Unattended
+
+"Partially attended" may be used when only part of the requested tests were completed.
+
+
+6. PHLEBOTOMIST NOT ARRIVED
+
+A common escalation occurs when a user reports that the phlebotomist has not arrived for a scheduled home sample collection.
+
+The operations team should:
+
+1. Verify the scheduled appointment details.
+2. Contact the network laboratory.
+3. Check the current status of the assigned phlebotomist.
+4. Determine the reason for the delay.
+5. Obtain an estimated arrival/resolution status.
+6. Communicate the update to the user.
+
+Possible resolution/status information may include:
+
+- Phlebotomist is on the way.
+- Phlebotomist is expected to arrive shortly.
+- Phlebotomist is delayed.
+- Phlebotomist is unable to locate the user's location.
+- Other operational issue requiring laboratory intervention.
+
+Users may also contact the operations team because they did not notice or check the phlebotomist contact information shared in the confirmation communication.
+
+Where appropriate, the user may be advised to contact the phlebotomist using the contact details provided in the appointment confirmation.
+
+
+7. SAMPLE NOT COLLECTED
+
+If the scheduled appointment has passed and the sample has not been collected:
+
+1. Check the appointment and collection status.
+2. Contact the network laboratory if required.
+3. Determine whether the phlebotomist attended.
+4. Determine whether the user was available.
+5. Identify the reason for the unsuccessful collection.
+6. Coordinate the next step with the network laboratory.
+7. Communicate the resolution or expected next action to the user.
+
+The appointment should be updated with the appropriate status after the situation is clarified.
+
+
+8. LAB REPORT RETRIEVAL
+
+A separate operations team is responsible for following up with network laboratories and obtaining pending reports.
+
+Reports may be received through:
+
+- Email
+- WhatsApp
+- Laboratory portal
+- Direct communication with the network laboratory
+
+The operations team should monitor pending reports and follow up with the laboratory when the expected reporting timeline has been exceeded.
+
+
+9. REPORT NOT RECEIVED ON TIME
+
+Some laboratory tests have an expected reporting timeline, and certain tests may normally require approximately 24-48 hours.
+
+If a user raises a concern because a report has not yet been received:
+
+1. Check the test and request details.
+2. Determine the expected reporting timeline.
+3. Check whether the expected timeline has actually been exceeded.
+4. Follow up with the network laboratory when required.
+5. Obtain the current report status or expected availability.
+6. Communicate the expected timeline to the user.
+
+Users may not understand medical or laboratory terminology used in reporting timelines. Operations teams should therefore communicate the expected timeline clearly and avoid unnecessary technical terminology.
+
+If additional processing time is required, the user should be informed of the expected additional time where available.
+
+
+10. REPORT INCORRECT / REPORT CONCERN
+
+If a user reports that a laboratory report is incorrect or requests another opinion:
+
+1. Understand the user's concern.
+2. Clarify that a second opinion or repeat testing requires a new laboratory request where applicable.
+3. Inform the user that the additional request is not complimentary or free of cost.
+4. Guide the user to raise a new request if they wish to proceed.
+
+Operations teams should not represent a second test or second opinion as a complimentary service unless an applicable policy explicitly provides otherwise.
+
+
+11. LABORATORY HYGIENE / QUALITY CONCERN
+
+A user may raise a concern regarding hygiene or conditions at a network laboratory.
+
+The operations team should:
+
+1. Apologise to the user for the experience.
+2. Record the details of the concern.
+3. Inform the user that the concern will be reviewed and necessary action will be taken.
+4. Share the concern with the appropriate internal network/laboratory relationship owner or SPOC.
+5. Request the relevant SPOC to investigate the concern with the network laboratory.
+6. Track the issue where follow-up is required.
+
+The concern should be treated as an operational quality issue requiring appropriate internal follow-up.
+
+
+12. OPERATIONAL ESCALATION CATEGORIES
+
+Common laboratory operational escalations include:
+
+- Confirmation not received
+- Phlebotomist not arrived
+- Sample not collected
+- Appointment unattended
+- Appointment partially attended
+- Lab report not received
+- Lab report delayed
+- Report concern or incorrect report
+- Laboratory hygiene concern
+- Laboratory availability issue
+- Technician unavailable
+- Laboratory closed
+- Equipment/machine unavailable
+
+
+13. COMMUNICATION CHANNELS
+
+Operations teams may coordinate with network laboratories through:
+
+- Email
+- WhatsApp
+- Phone
+- Laboratory portal
+
+The communication channel depends on the network laboratory and the operational requirement.
+
+
+14. MEMBER COMMUNICATION
+
+When communicating with users:
+
+- Clearly explain the current operational status.
+- Provide an expected timeline when available.
+- Avoid unnecessary medical or laboratory terminology.
+- Explain when additional processing time is required.
+- Do not promise a resolution time unless it has been confirmed.
+- Provide the next expected action where applicable.
+
+
+15. ESCALATION TO NETWORK LABORATORY
+
+Network laboratory escalation may be required when:
+
+- A phlebotomist has not arrived.
+- Sample collection has not occurred.
+- Confirmation has not been received.
+- A report is delayed beyond the expected timeline.
+- The laboratory is unavailable on the requested date.
+- A technician or required equipment is unavailable.
+- A quality or hygiene concern is raised.
+
+
+16. OPERATIONAL RESOLUTION
+
+An issue should be considered operationally resolved when:
+
+- The requested appointment is confirmed or appropriately rescheduled.
+- Sample collection status is clarified.
+- The report is received or an appropriate resolution has been communicated.
+- A laboratory-side issue has been addressed or escalated to the appropriate owner.
+- The user has been informed of the relevant outcome or next step.
+
+
+17. AUDIT REQUIREMENTS
+
+Important operational actions should be recorded by the Healthcare Operations AI Assistant.
+
+Examples include:
+
+- Incident creation
+- Team notification
+- Case escalation
+- Email communication
+- Appointment status updates
+- Resolution actions
+
+The audit record should maintain the event ID, action performed, status, and result message.

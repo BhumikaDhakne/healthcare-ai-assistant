@@ -1,0 +1,211 @@
+MEDICINE OPERATIONS SOP
+Healthcare Operations Copilot - Synthetic Demo SOP
+
+1. PURPOSE
+
+This SOP defines the operational workflow for medicine orders, partner coordination, delivery monitoring, stock-related concerns, incorrect or incomplete medicine deliveries, and exceptional fulfilment situations.
+
+This document is synthetic demo data created for the Healthcare Operations AI Assistant portfolio project.
+
+
+2. IMPORTANT SERVICE LIMITATION
+
+The pharmacy benefit is not intended for emergency medicine requirements.
+
+Users should not rely on the pharmacy benefit for emergency medication needs because the normal medicine delivery turnaround time is approximately 3-4 days.
+
+Emergency situations should be directed to the appropriate emergency medical channel rather than the standard pharmacy delivery workflow.
+
+
+3. MEDICINE ORDER LIFECYCLE
+
+The standard medicine order lifecycle is:
+
+1. User places a medicine order through the application.
+2. The order is received by the operations system.
+3. The order is shared with the applicable pharmacy/fulfilment partner.
+4. Partner communication may occur through:
+   - Email
+   - WhatsApp
+   - Partner portal
+   - API integration
+5. The partner confirms the order.
+6. The partner fulfils and delivers the medicine.
+7. Delivery status is monitored.
+8. The order is considered complete once the medicine has been successfully delivered.
+
+
+4. PARTNER ORDER CONFIRMATION
+
+After receiving an order, the operations team coordinates with the applicable pharmacy partner.
+
+The order may be shared through:
+
+- Email
+- WhatsApp group
+- Partner portal
+- API
+
+The partner should confirm whether the order can be fulfilled.
+
+If the partner cannot fulfil the order, the operations team should determine the reason and identify an appropriate alternative resolution.
+
+
+5. MEDICINE NOT DELIVERED
+
+The normal delivery turnaround time for the pharmacy benefit is approximately 3-4 days.
+
+If the medicine has not been delivered within the expected timeline:
+
+1. Check the order details and delivery status.
+2. Contact the pharmacy partner.
+3. Determine the reason for the delay.
+4. Confirm whether the medicine is currently available in partner stock.
+5. Obtain an updated expected delivery timeline.
+6. Communicate the expected delivery time to the user.
+
+Possible reasons for delay may include:
+
+- Partner-side operational delay.
+- Medicine unavailable at the partner.
+- Delivery issue.
+- Order processing issue.
+- Other partner-side fulfilment constraints.
+
+If the partner cannot fulfil the order, an alternative resolution should be provided.
+
+
+6. PARTNER CANNOT FULFIL THE ORDER
+
+If the selected pharmacy partner cannot fulfil the order:
+
+1. Confirm that the partner cannot fulfil the requested medicine.
+2. Recreate the cart where applicable.
+3. Make the revised cart available to the user.
+4. Allow the user to select another available partner through the application.
+5. Communicate the next steps to the user.
+
+The purpose is to allow the user to continue the medicine ordering process through another available partner.
+
+
+7. EXCEPTIONAL SCAN-AND-PAY OPTION
+
+In exceptional cases where the user is repeatedly escalating the issue and the normal partner fulfilment process cannot provide a timely resolution, a scan-and-pay option may be considered.
+
+The process may involve:
+
+1. Providing the user with the applicable scan-and-pay link/process.
+2. The user provides the QR information of the pharmacy/shop.
+3. Payment is processed by the authorised pharmacy team manager.
+4. This option should only be used on an exceptional basis.
+
+Scan-and-pay should not become the standard medicine fulfilment process.
+
+
+8. MEDICINE OUT OF STOCK
+
+If the requested medicine is unavailable with the selected pharmacy partner:
+
+1. Verify the stock status with the partner.
+2. Confirm whether the partner can provide the medicine within an acceptable timeframe.
+3. If the partner cannot fulfil the order, communicate the situation to the user.
+4. Recreate the cart where applicable.
+5. Allow the user to select another available pharmacy partner.
+6. Communicate the next steps clearly to the user.
+
+The system should not represent an unavailable medicine as available.
+
+
+9. LESS MEDICINE RECEIVED
+
+If the user reports that fewer medicines were delivered than were ordered:
+
+1. Ask the user to provide proof of the received order.
+2. Verify the order details against the reported delivery.
+3. Coordinate with the pharmacy partner.
+4. Arrange pickup of the relevant medicine/order where required.
+5. Process the applicable refund.
+6. Recreate the cart where required.
+7. Ask the user to place the order again.
+
+The resolution should be communicated clearly to the user.
+
+
+10. WRONG MEDICINE RECEIVED
+
+If the user reports receiving the wrong medicine:
+
+1. Ask the user to provide proof of the medicine/order received.
+2. Verify the order against the reported delivery.
+3. Coordinate with the pharmacy partner.
+4. Arrange pickup of the incorrect medicine.
+5. Process the applicable refund.
+6. Recreate the cart where required.
+7. Ask the user to place the correct order again.
+
+The incorrect medicine should not be treated as successfully fulfilled.
+
+
+11. COMMON PHARMACY ESCALATIONS
+
+Common operational concerns include:
+
+- Medicine not delivered.
+- Delivery delayed beyond expected timeline.
+- Medicine out of stock.
+- Partner unable to fulfil order.
+- Less medicine received.
+- Wrong medicine received.
+- Partner-side fulfilment issue.
+- User requiring an exceptional fulfilment option.
+
+
+12. USER COMMUNICATION
+
+When communicating with users:
+
+- Clearly explain the current order status.
+- Provide an expected delivery timeline when confirmed.
+- Explain when a partner cannot fulfil the order.
+- Explain alternative partner options where applicable.
+- Do not promise a delivery timeline that has not been confirmed.
+- Remind users that the pharmacy benefit is not intended for emergency medicine requirements.
+
+
+13. OPERATIONAL ESCALATION
+
+Partner escalation may be required when:
+
+- Delivery exceeds the expected 3-4 day timeline.
+- The partner cannot confirm the order.
+- Medicine is unavailable.
+- The partner cannot fulfil the order.
+- Incorrect or incomplete medicine is delivered.
+- The user requires an exceptional resolution.
+
+
+14. RESOLUTION
+
+A medicine order issue may be considered resolved when:
+
+- The medicine has been delivered successfully.
+- A confirmed delivery timeline has been communicated.
+- An alternative pharmacy partner has been selected.
+- A replacement/reorder process has been initiated.
+- Refund processing has been initiated where applicable.
+- An exceptional scan-and-pay resolution has been approved and completed.
+
+
+15. AUDIT REQUIREMENTS
+
+Important pharmacy operational actions should be recorded by the Healthcare Operations AI Assistant.
+
+Examples include:
+
+- Partner escalation.
+- Delivery follow-up.
+- Stock-out handling.
+- Cart recreation.
+- Refund processing.
+- Exceptional scan-and-pay handling.
+- User communication.

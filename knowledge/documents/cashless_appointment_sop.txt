@@ -1,0 +1,241 @@
+CASHLESS APPOINTMENT OPERATIONS SOP
+Healthcare Operations Copilot - Synthetic Demo SOP
+
+1. PURPOSE
+
+This SOP defines the operational workflow for cashless appointment requests, hospital confirmation, doctor availability, cashless letter generation, rescheduling, cancellation, hospital denial, and member communication.
+
+This document is synthetic demo data created for the Healthcare Operations AI Assistant portfolio project.
+
+
+2. CASHLESS APPOINTMENT LIFECYCLE
+
+The standard cashless appointment lifecycle is:
+
+1. User places an appointment request through the application.
+2. The operations team receives the request.
+3. The requested hospital, doctor, date, and time are reviewed.
+4. The operations team manually verifies availability with the hospital where required.
+5. The appointment is confirmed based on actual hospital availability.
+6. A cashless letter is provided to the user approximately 2 hours before the appointment timing.
+7. The appointment is completed or the user raises a request for rescheduling/cancellation.
+8. The appointment is closed after the applicable operational process is completed.
+
+
+3. HOSPITAL SLOT AVAILABILITY
+
+The slots displayed in the application may not always exactly match the hospital's actual available slots.
+
+The user selects a preferred slot through the application.
+
+The operations team then checks the requested slot with the hospital.
+
+If the requested slot is available:
+
+- Book the requested slot.
+- Confirm the appointment.
+
+If the requested slot is not available:
+
+1. Check for a nearby available time.
+2. Where applicable, book a nearby time, such as approximately one hour from the requested time.
+3. Inform the user of the revised appointment timing.
+4. Confirm the appointment based on the available hospital slot.
+
+
+4. DOCTOR AVAILABILITY
+
+The requested doctor may not always be available for the requested date and time.
+
+Possible reasons include:
+
+- Doctor is on leave.
+- Doctor has left the hospital.
+- Requested slot is unavailable.
+- Doctor is unavailable due to an emergency.
+
+When the requested doctor is unavailable:
+
+1. Check whether an alternate doctor of the same speciality is available.
+2. Check availability for the requested date and time or a nearby suitable slot.
+3. Identify the alternate doctor and available appointment timing.
+4. Inform the user that the requested doctor is unavailable.
+5. Provide the alternate doctor's details and appointment timing.
+6. Ask whether the user is comfortable visiting the alternate doctor.
+
+If the user accepts:
+
+- Confirm the appointment with the alternate doctor.
+
+If the user does not accept:
+
+- The user may request the original doctor for a future available date.
+- The user may request cancellation of the appointment.
+- Process the applicable request accordingly.
+
+
+5. CASHLESS LETTER
+
+Once the appointment is confirmed, the user receives the cashless letter approximately 2 hours before the appointment timing.
+
+The cashless letter provides the applicable confirmation required for the appointment.
+
+
+6. HOSPITAL DENYING APPOINTMENT
+
+A common escalation occurs when the hospital/centre denies an appointment that the user expects to be available.
+
+The operations team should:
+
+1. Contact the hospital/centre.
+2. Coordinate with the applicable hospital SPOC.
+3. Identify the reason for the denial.
+4. Attempt to resolve the issue with the hospital.
+5. Communicate the resolution to the user.
+
+If resolution is taking significant time and the user is not willing to wait for the hospital-side resolution, reimbursement may be provided where applicable according to the applicable process.
+
+
+7. CONFIRMATION NOT RECEIVED
+
+A user may contact Support because an appointment has not yet been confirmed.
+
+This may occur when appointment volume is high and operational team capacity is limited.
+
+The operations team should:
+
+1. Check the appointment request.
+2. Verify the confirmation status.
+3. Follow up with the hospital where required.
+4. Prioritise the confirmation where appropriate.
+5. Update the user regarding the confirmation status.
+
+High-volume periods may require prioritisation of pending confirmations.
+
+
+8. USER ALREADY VISITED / REQUESTS IMMEDIATE APPOINTMENT
+
+A user may request an appointment for a date shown in the application but later inform the team that they have already obtained an appointment directly from the hospital and want to visit immediately.
+
+Where applicable:
+
+1. Verify the hospital appointment details.
+2. Provide the cashless letter based on the applicable process.
+3. Update the appointment date in the application/system.
+4. Ensure the appointment record reflects the revised date.
+
+
+9. RESCHEDULING
+
+A user may request rescheduling for several reasons.
+
+If the user does not want to visit on the originally requested date:
+
+1. Check the requested alternative date.
+2. Coordinate availability where required.
+3. Update the appointment to the revised date.
+4. Communicate the revised appointment details.
+
+Rescheduling should follow the applicable hospital availability and operational process.
+
+
+10. CANCELLATION
+
+Cancellation eligibility depends on the hospital/centre billing arrangement and payment status.
+
+For credit centres:
+
+- If the bill has not been received, cancellation may be possible according to the applicable process.
+
+For prepaid centres:
+
+- If payment has already been made to the hospital, cancellation may not be possible.
+- Rescheduling may be offered instead where applicable.
+
+Rescheduling may be available up to 15 days from the appointment date.
+
+If the appointment cannot be cancelled or rescheduled within the applicable period, the user may be required to pay the applicable no-show amount.
+
+The no-show amount may correspond to the amount paid to the hospital.
+
+
+11. COMMON CASHLESS ESCALATIONS
+
+Common operational concerns include:
+
+- Hospital/centre denying appointment.
+- Appointment confirmation not received.
+- Requested slot unavailable.
+- Requested doctor unavailable.
+- User requesting alternate doctor.
+- User requesting immediate appointment.
+- User requesting rescheduling.
+- User requesting cancellation.
+- Cashless letter not received.
+- Appointment timing mismatch between application and hospital.
+- Hospital-side operational issue.
+
+
+12. MEMBER COMMUNICATION
+
+When communicating with users:
+
+- Clearly explain appointment availability.
+- Inform the user when the requested doctor is unavailable.
+- Provide alternate doctor details where applicable.
+- Clearly communicate revised appointment timing.
+- Explain rescheduling and cancellation limitations.
+- Do not promise a slot before hospital availability has been confirmed.
+- Provide the cashless letter according to the applicable process.
+
+
+13. ESCALATION TO HOSPITAL / CENTRE
+
+Hospital coordination may be required when:
+
+- The hospital denies the appointment.
+- The requested slot is unavailable.
+- The requested doctor is unavailable.
+- Confirmation is pending.
+- There is a hospital-side operational issue.
+- The user reports an appointment-related concern.
+
+The operations team should coordinate with the appropriate hospital SPOC to resolve the issue.
+
+
+14. REIMBURSEMENT AS EXCEPTIONAL RESOLUTION
+
+If the centre continues to deny the appointment, the issue takes significant time to resolve, and the user is unwilling to wait, reimbursement may be provided where applicable.
+
+Reimbursement should be treated as an operational resolution rather than the default workflow.
+
+
+15. RESOLUTION
+
+A cashless appointment issue may be considered resolved when:
+
+- The requested appointment is confirmed.
+- An alternate doctor appointment is accepted and confirmed.
+- A revised appointment timing is confirmed.
+- The appointment is successfully rescheduled.
+- The appointment is cancelled according to applicable rules.
+- A hospital denial is resolved.
+- An applicable reimbursement process has been initiated or completed.
+- The cashless letter has been provided.
+
+
+16. AUDIT REQUIREMENTS
+
+Important cashless operational actions should be recorded by the Healthcare Operations AI Assistant.
+
+Examples include:
+
+- Appointment confirmation.
+- Doctor substitution.
+- Slot change.
+- Hospital escalation.
+- Rescheduling.
+- Cancellation.
+- Reimbursement.
+- Cashless letter communication.
+- User communication.
