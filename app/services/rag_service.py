@@ -28,10 +28,11 @@ class RAGService:
         return response.data[0].embedding
 
     def add_document(
-        self,
-        document_id: str,
-        text: str,
-        source: str
+    self,
+    document_id: str,
+    text: str,
+    source: str,
+    section: str
     ):
 
         embedding = self.create_embedding(text)
@@ -42,15 +43,16 @@ class RAGService:
             embeddings=[embedding],
             metadatas=[
                 {
-                    "source": source
+                    "source": source,
+                    "section": section
                 }
             ]
         )
 
     def search(
-        self,
-        query: str,
-        top_k: int = 3
+    self,
+    query: str,
+    top_k: int = 3
     ):
 
         query_embedding = self.create_embedding(query)
@@ -60,4 +62,16 @@ class RAGService:
             n_results=top_k
         )
 
-        return results
+        retrieved_context = []
+
+        for i, document in enumerate(results["documents"][0]):
+
+            retrieved_context.append(
+                {
+                    "source": results["metadatas"][0][i]["source"],
+                    "section": results["metadatas"][0][i]["section"],
+                    "content": document
+                }
+            )
+
+        return retrieved_context

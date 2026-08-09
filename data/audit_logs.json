@@ -106,5 +106,101 @@
         "action": "SEND_EMAIL",
         "status": "SUCCESS",
         "message": "Email sent successfully."
+    },
+    {
+        "event_id": "846948",
+        "action": "CREATE_INCIDENT",
+        "status": "SUCCESS",
+        "message": "Incident created successfully."
+    },
+    {
+        "event_id": "846948",
+        "action": "NOTIFY_OWNER_TEAM",
+        "status": "SUCCESS",
+        "message": "Notification sent successfully."
+    },
+    {
+        "event_id": "846948",
+        "action": "ESCALATE_CASE",
+        "status": "SUCCESS",
+        "message": "Case escalated successfully."
+    },
+    {
+        "event_id": "846948",
+        "action": "CREATE_INCIDENT",
+        "status": "SUCCESS",
+        "message": "Incident created successfully."
+    },
+    {
+        "event_id": "846948",
+        "action": "NOTIFY_OWNER_TEAM",
+        "status": "SUCCESS",
+        "message": "Notification sent successfully."
+    },
+    {
+        "event_id": "846948",
+        "action": "SEND_EMAIL",
+        "status": "SUCCESS",
+        "message": "Email sent successfully."
+    },
+    {
+        "event_id": "846948",
+        "action": "ESCALATE_CASE",
+        "status": "SUCCESS",
+        "message": "Case escalated successfully."
+    },
+    {
+        "event_id": "846948",
+        "action": "CREATE_INCIDENT",
+        "status": "SUCCESS",
+        "message": "Incident created successfully."
+    },
+    {
+        "event_id": "846948",
+        "action": "NOTIFY_OWNER_TEAM",
+        "status": "SUCCESS",
+        "message": "Notification sent successfully."
+    },
+    {
+        "event_id": "846948",
+        "action": "ESCALATE_CASE",
+        "status": "SUCCESS",
+        "message": "Case escalated successfully."
+    },
+    {
+        "event_id": "846948",
+        "action": "NOTIFY_OWNER_TEAM",
+        "status": "SUCCESS",
+        "message": "Notification sent successfully."
+    },
+    {
+        "event_id": "846948",
+        "action": "CREATE_TICKET",
+        "status": "SUCCESS",
+        "message": "Ticket created successfully."
+    },
+    {
+        "event_id": "846948",
+        "action": "NOTIFY_OWNER_TEAM",
+        "status": "SUCCESS",
+        "message": "Notification sent successfully."
+    },
+    {
+        "event_id": "846948",
+        "action": "NOTIFY_OWNER_TEAM",
+        "status": "SUCCESS",
+        "message": "Notification sent successfully."
+    },
+    {
+        "event_id": "846948",
+        "action": "NOTIFY_OWNER_TEAM",
+        "status": "SUCCESS",
+        "message": "Notification sent successfully."
+    },
+    {
+        "event_id": "846948",
+        "action": "NOTIFY_OWNER_TEAM",
+        "status": "SUCCESS",
+        "message": "Notification sent successfully."
     }
 ]

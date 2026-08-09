@@ -17,14 +17,13 @@ for query in queries:
     print("=" * 70)
 
     results = rag_service.search(
-        query=query,
-        top_k=3
-    )
+    query=query,
+    top_k=3
+)
 
-    for i, document in enumerate(results["documents"][0]):
+for i, result in enumerate(results):
 
-        source = results["metadatas"][0][i]["source"]
-
-        print(f"\nRESULT {i + 1}")
-        print(f"SOURCE: {source}")
-        print(document[:500])
+    print(f"\nRESULT {i + 1}")
+    print(f"SOURCE: {result['source']}")
+    print(f"SECTION: {result['section']}")
+    print(result["content"][:500])

@@ -1,55 +1,112 @@
-from app.models.event import OperationalEvent 
-from app.schemas.ai_response_schema import AIResponse 
+from app.models.event import OperationalEvent
+from app.schemas.ai_response_schema import AIResponse
 from app.prompts.user_prompt import build_user_prompt
 from app.prompts.system_prompt import SYSTEM_PROMPT
 from app.exceptions import AIServiceError
+from app.services.rag_service import RAGService
 
 import os
 from dotenv import load_dotenv
 from openai import OpenAI, OpenAIError
 
+
 load_dotenv()
 
-client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
-
-class AIService:
-    def analyze_event(self, event: OperationalEvent) -> AIResponse:
-        system_prompt = SYSTEM_PROMPT
-        user_prompt = build_user_prompt(event)
-        try:
-            response = client.responses.parse(
-            model= "gpt-4.1-mini",
-            input= [
-                {   "role": "system",
-                    "content": system_prompt},
-                {   "role": "user",
-                    "content": user_prompt                     
-                }
-            ],
-            text_format= AIResponse
-        )
-            return response.output_parsed
-        except OpenAIError as e:
-            raise AIServiceError("AI Services Failed") from e
-
-
-    
-
-        '''print(system_prompt) #demo
-        print(user_prompt) #demo
-
-        return AIResponse(
-        summary="Demo Summary",
-        business_impact="Demo Impact",
-        priority="High",
-        analysis="Demo Analysis",
-        recommended_actions=[
-            "Action 1",
-        "Action 2"
-    ]
+client = OpenAI(
+    api_key=os.getenv("OPENAI_API_KEY")
 )
 
 
+class AIService:
+
+    def __init__(self):
+        self.rag_service = RAGService()
+
+    def analyze_event(self, event: OperationalEvent) -> AIResponse:
+
+        try:
+
+            retrieved_context = self.rag_service.search(
+                query=event.event_description,
+                top_k=3
+            )
+            print("\n" + "=" * 60)
+            print("RAG CONTEXT RETRIEVED")
+            print("=" * 60)
+
+            for result in retrieved_context:
+                print(f"SOURCE  : {result['source']}")
+                print(f"SECTION : {result['section']}")
+                print("-" * 60)
+
+                print("=" * 60)
+            knowledge_context = ""
+
+            for result in retrieved_context:
+
+                knowledge_context += f"""
+SOURCE: {result["source"]}
+SECTION: {result["section"]}
+
+{result["content"]}
+
+--------------------------------
+"""
+
+            system_prompt = f"""
+{SYSTEM_PROMPT}
+
+OPERATIONAL KNOWLEDGE
+
+The following information has been retrieved from the organization's
+operational SOP knowledge base.
+
+Use this information as the primary source for:
+
+- Operational procedures
+- Resolution steps
+- Escalation handling
+- Team ownership
+- Recommended actions
+- Automation actions
+
+Do not invent organization-specific procedures that are not supported
+by the retrieved knowledge.
+
+If the retrieved knowledge does not contain enough information for a
+specific operational decision, do not fabricate a company policy.
+
+RETRIEVED KNOWLEDGE:
+
+{knowledge_context}
+"""
+
+            user_prompt = build_user_prompt(event)
+
+            response = client.responses.parse(
+                model="gpt-4.1-mini",
+                input=[
+                    {
+                        "role": "system",
+                        "content": system_prompt
+                    },
+                    {
+                        "role": "user",
+                        "content": user_prompt
+                    }
+                ],
+                text_format=AIResponse
+            )
+
+            return response.output_parsed
+
+        except OpenAIError as e:
+
+            raise AIServiceError(
+                "AI Services Failed"
+            ) from e
+
+'''
         return AIResponse(
             summary="Member appointment scheduling issue requires timely follow-up.",
             business_impact=(

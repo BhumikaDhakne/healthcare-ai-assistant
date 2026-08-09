@@ -1,21 +1,55 @@
 from pathlib import Path
 
 from app.services.rag_service import RAGService
-
+import re
 
 DOCUMENTS_PATH = Path("knowledge/documents")
 
 
-def split_into_sections(text: str) -> list[str]:
-    sections = text.split("\n\n")
+import re
+
+
+def split_into_sections(text: str) -> list[dict]:
+
+    pattern = r"(?m)^(\d+)\.\s+(.+)$"
+
+    matches = list(re.finditer(pattern, text))
+
+    section_matches = []
+
+    for match in matches:
+
+        section_number = match.group(1)
+        section_title = match.group(2).strip()
+
+        if section_title.isupper():
+            section_matches.append(
+                {
+                    "number": section_number,
+                    "title": section_title,
+                    "start": match.start()
+                }
+            )
 
     chunks = []
 
-    for section in sections:
-        section = section.strip()
+    for index, section in enumerate(section_matches):
 
-        if section:
-            chunks.append(section)
+        start = section["start"]
+
+        if index + 1 < len(section_matches):
+            end = section_matches[index + 1]["start"]
+        else:
+            end = len(text)
+
+        section_text = text[start:end].strip()
+
+        chunks.append(
+            {
+                "section": f'{section["number"]}. {section["title"]}',
+                "text": section_text
+            }
+        )
 
     return chunks
 
@@ -41,17 +75,16 @@ def ingest_documents():
 
         chunks = split_into_sections(text)
 
-        print(f"Found {len(chunks)} chunks")
+        print(f"Found {len(chunks)} sections")
 
         for index, chunk in enumerate(chunks):
 
             rag_service.add_document(
                 document_id=f"{file_path.stem}_{index}",
-                text=chunk,
-                source=file_path.name
+                text=chunk["text"],
+                source=file_path.name,
+                section=chunk["section"]
             )
-
-        print(f"Indexed: {file_path.name}")
 
 
 if __name__ == "__main__":
