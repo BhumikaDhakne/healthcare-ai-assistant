@@ -4,10 +4,25 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.models.event import OperationalEvent
 from app.schemas.event_schema import EventRequest
 from app.schemas.operational_event_schema import PersistedOperationalEvent
+from app.schemas.audit_log_schema import AuditLogResponse
+from app.schemas.knowledge_schema import KnowledgeDocumentResponse
+from app.schemas.ask_schema import AskRequest, AskResponse
+from app.schemas.dashboard_schema import DashboardResponse
 from app.services.ai_service import AIService
-from app.exceptions import AIServiceError, EventPersistenceError
+from app.exceptions import (
+    AIServiceError,
+    EventPersistenceError,
+    AuditPersistenceError,
+    KnowledgeCatalogError,
+    AskCopilotError,
+    DashboardDataError,
+)
 from app.actions.action_engine import ActionEngine
+from app.services.audit_service import AuditService
 from app.services.event_persistence_service import EventPersistenceService
+from app.services.knowledge_service import KnowledgeService
+from app.services.ask_copilot_service import AskCopilotService
+from app.services.dashboard_service import DashboardService
 
 
 app = FastAPI(
@@ -40,6 +55,10 @@ app.add_middleware(
 ai_service = AIService()
 action_engine = ActionEngine()
 event_persistence_service = EventPersistenceService()
+audit_service = AuditService()
+knowledge_service = KnowledgeService()
+ask_copilot_service = AskCopilotService()
+dashboard_service = DashboardService()
 
 
 # ============================================================
@@ -116,6 +135,56 @@ def list_events():
         raise HTTPException(
             status_code=500,
             detail="Operational events could not be retrieved."
+        )
+
+
+@app.get("/audit-logs", response_model=list[AuditLogResponse])
+def list_audit_logs():
+    try:
+        return audit_service.get_all_logs()
+    except AuditPersistenceError:
+        raise HTTPException(
+            status_code=500,
+            detail="Audit logs could not be retrieved."
+        )
+
+
+@app.get("/knowledge", response_model=list[KnowledgeDocumentResponse])
+def list_knowledge_documents():
+    try:
+        return knowledge_service.get_documents()
+    except KnowledgeCatalogError:
+        raise HTTPException(
+            status_code=500,
+            detail="Knowledge documents could not be retrieved."
+        )
+
+
+@app.post("/ask", response_model=AskResponse)
+def ask_ops_copilot(request: AskRequest):
+    if not request.question.strip():
+        raise HTTPException(
+            status_code=400,
+            detail="Question cannot be empty."
+        )
+
+    try:
+        return ask_copilot_service.ask(request.question.strip())
+    except AskCopilotError:
+        raise HTTPException(
+            status_code=503,
+            detail="Ops Copilot is temporarily unavailable."
+        )
+
+
+@app.get("/dashboard", response_model=DashboardResponse)
+def get_dashboard():
+    try:
+        return dashboard_service.get_dashboard()
+    except DashboardDataError:
+        raise HTTPException(
+            status_code=500,
+            detail="Dashboard data could not be retrieved."
         )
 
 

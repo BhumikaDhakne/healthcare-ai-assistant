@@ -21,9 +21,10 @@ class ActionEngine:
                 results.append(result)
                 try:
                     audit_service.log_action(
-                    event_id,
-                    result
-                )
+                        event_id,
+                        result,
+                        action.target_team,
+                    )
                 except Exception as e:
                     print(f"Audit logging failed: {e}")
 

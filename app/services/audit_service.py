@@ -1,34 +1,29 @@
-import json
 from app.schemas.audit_log_schema import AuditLog
 from app.schemas.action_result_schema import ActionResult
+from app.repositories.audit_repository import AuditRepository
 
 
 class AuditService:
 
+    def __init__(self, repository: AuditRepository | None = None):
+        self.repository = repository or AuditRepository()
+
     def log_action(
         self,
         event_id: str,
-        action_result: ActionResult
+        action_result: ActionResult,
+        target_team: str | None = None,
     ) -> AuditLog:
 
         audit_log = AuditLog(
             event_id=event_id,
             action=action_result.action,
             status=action_result.status,
-            message=action_result.message
+            message=action_result.message,
+            target_team=target_team,
         )
 
-        try:
-            with open("data/audit_logs.json", "r") as file:
-                logs = json.load(file)
-
-        except (FileNotFoundError, json.JSONDecodeError):
-            logs = []
-
-        logs.append(audit_log.model_dump())
-
-        with open("data/audit_logs.json", "w") as file:
-            json.dump(logs, file, indent=4)
+        self.repository.append(audit_log)
 
         print("=" * 50)
         print("AUDIT LOG CREATED")
@@ -36,3 +31,6 @@ class AuditService:
         print("=" * 50)
 
         return audit_log
+
+    def get_all_logs(self):
+        return self.repository.get_all()
