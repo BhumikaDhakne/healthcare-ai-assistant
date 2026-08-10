@@ -202,5 +202,35 @@
         "action": "NOTIFY_OWNER_TEAM",
         "status": "SUCCESS",
         "message": "Notification sent successfully."
+    },
+    {
+        "event_id": "FRONTEND-001",
+        "action": "NOTIFY_OWNER_TEAM",
+        "status": "SUCCESS",
+        "message": "Notification sent successfully."
+    },
+    {
+        "event_id": "57935",
+        "action": "NOTIFY_OWNER_TEAM",
+        "status": "SUCCESS",
+        "message": "Notification sent successfully."
+    },
+    {
+        "event_id": "EVT-10001",
+        "action": "NOTIFY_OWNER_TEAM",
+        "status": "SUCCESS",
+        "message": "Notification sent successfully."
+    },
+    {
+        "event_id": "EVT-10001",
+        "action": "CREATE_TICKET",
+        "status": "SUCCESS",
+        "message": "Ticket created successfully."
+    },
+    {
+        "event_id": "EVT-10001",
+        "action": "NOTIFY_OWNER_TEAM",
+        "status": "SUCCESS",
+        "message": "Notification sent successfully."
     }
 ]

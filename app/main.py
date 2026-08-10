@@ -1,21 +1,50 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+
 from app.models.event import OperationalEvent
 from app.schemas.event_schema import EventRequest
+from app.schemas.operational_event_schema import PersistedOperationalEvent
 from app.services.ai_service import AIService
-from fastapi import HTTPException
-from app.exceptions import AIServiceError
+from app.exceptions import AIServiceError, EventPersistenceError
 from app.actions.action_engine import ActionEngine
-from app.schemas.action_result_schema import ActionResult
+from app.services.event_persistence_service import EventPersistenceService
 
 
-# Create the FastAPI application
 app = FastAPI(
     title="Healthcare Operations AI Assistant",
     description="First API for receiving healthcare operational events.",
     version="1.0"
 )
-ai_service = AIService() #We used this to delegate work to AI service which is to analyze the operational event and provide ai responses
+
+
+# ============================================================
+# CORS CONFIGURATION
+# ============================================================
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+# ============================================================
+# SERVICES
+# ============================================================
+
+ai_service = AIService()
 action_engine = ActionEngine()
+event_persistence_service = EventPersistenceService()
+
+
+# ============================================================
+# HOME
+# ============================================================
 
 @app.get("/")
 def home():
@@ -23,6 +52,10 @@ def home():
         "message": "Your Healthcare Operations AI Assistant is running!"
     }
 
+
+# ============================================================
+# CREATE OPERATIONAL EVENT
+# ============================================================
 
 @app.post("/operational-events")
 def create_event(event: EventRequest):
@@ -36,26 +69,55 @@ def create_event(event: EventRequest):
         event_description=event.event_description
     )
 
-    try: 
-        ai_response = ai_service.analyze_event(operational_event)  # ai_response is a variable that is storing the response
-        #we created obj ai_service and called the analyze_event fn of class AIService 
-        #and provided the data which was operational_event(obj of OperationalEvent Class)
-        
+    try:
+
+        # Send event to AI Service
+        ai_response = ai_service.analyze_event(
+            operational_event
+        )
+
+        # Execute automation actions
         action_results = action_engine.execute_actions(
-                operational_event.event_id,
-                ai_response
-            )  # Execute automation actions
+            operational_event.event_id,
+            ai_response
+        )
+
+        event_persistence_service.persist_processed_event(
+            event,
+            ai_response,
+            action_results,
+        )
 
         return {
-        "ai_response": ai_response,
-        "action_results": action_results
+            "ai_response": ai_response,
+            "action_results": action_results
         }
+
     except AIServiceError:
+
         raise HTTPException(
-        status_code=503,
-        detail="AI service is temporarily unavailable."
+            status_code=503,
+            detail="AI service is temporarily unavailable."
         )
-       
+
+    except EventPersistenceError:
+
+        raise HTTPException(
+            status_code=500,
+            detail="Operational event could not be saved."
+        )
+
+
+@app.get("/operational-events", response_model=list[PersistedOperationalEvent])
+def list_events():
+    try:
+        return event_persistence_service.get_all_events()
+    except EventPersistenceError:
+        raise HTTPException(
+            status_code=500,
+            detail="Operational events could not be retrieved."
+        )
+
 
    # Return the event as JSON and we have commented this as we don't need it anymore // just kept it for knowledhe purpose
     '''return {

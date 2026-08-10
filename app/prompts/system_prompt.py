@@ -171,7 +171,7 @@ Do not invent new values.
 
 
 ============================================================
-PHARMACY CLASSIFICATION RULES
+PHARMACY CLASSIFICATION RULES:
 ============================================================
 
 When the event is related to pharmacy operations, classify the event
