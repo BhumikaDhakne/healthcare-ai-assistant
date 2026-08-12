@@ -6,10 +6,12 @@ from app.services.audit_service import AuditService
 
 class ActionEngine:
 
+    def __init__(self, audit_service: AuditService | None = None):
+        self.audit_service = audit_service or AuditService()
+
     def execute_actions(self, event_id: str, response: AIResponse) -> list[ActionResult]:
 
         results = []
-        audit_service = AuditService()
 
         for action in response.automation_actions:
 
@@ -17,19 +19,31 @@ class ActionEngine:
 
             if executor:
 
-                result = executor.execute(action)
-                results.append(result)
                 try:
-                    audit_service.log_action(
-                        event_id,
-                        result,
-                        action.target_team,
+                    result = executor.execute(action)
+                except Exception as error:
+                    result = ActionResult(
+                        action=action.action,
+                        status="FAILED",
+                        message=f"Action execution failed: {error}",
                     )
-                except Exception as e:
-                    print(f"Audit logging failed: {e}")
 
             else:
 
-                print(f"No executor found for {action.action}")
+                result = ActionResult(
+                    action=action.action,
+                    status="FAILED",
+                    message=f"Unsupported action: no executor registered for {action.action}.",
+                )
+
+            results.append(result)
+            try:
+                self.audit_service.log_action(
+                    event_id,
+                    result,
+                    action.target_team,
+                )
+            except Exception as error:
+                print(f"Audit logging failed: {error}")
 
         return results

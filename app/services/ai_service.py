@@ -19,17 +19,31 @@ client = OpenAI(
 
 class AIService:
 
-    def __init__(self):
-        self.rag_service = RAGService()
+    def __init__(self, rag_service: RAGService | None = None):
+        self._rag_error: Exception | None = None
+        if rag_service is not None:
+            self.rag_service = rag_service
+        else:
+            try:
+                self.rag_service = RAGService()
+            except Exception as error:
+                self.rag_service = None
+                self._rag_error = error
 
     def analyze_event(self, event: OperationalEvent) -> AIResponse:
 
-        try:
+        if self._rag_error is not None or self.rag_service is None:
+            raise AIServiceError("Operational knowledge retrieval failed.") from self._rag_error
 
+        try:
             retrieved_context = self.rag_service.search(
                 query=event.event_description,
                 top_k=3
             )
+        except Exception as error:
+            raise AIServiceError("Operational knowledge retrieval failed.") from error
+
+        try:
             print("\n" + "=" * 60)
             print("RAG CONTEXT RETRIEVED")
             print("=" * 60)

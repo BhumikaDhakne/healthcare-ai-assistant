@@ -53,9 +53,9 @@ app.add_middleware(
 # ============================================================
 
 ai_service = AIService()
-action_engine = ActionEngine()
 event_persistence_service = EventPersistenceService()
 audit_service = AuditService()
+action_engine = ActionEngine(audit_service)
 knowledge_service = KnowledgeService()
 ask_copilot_service = AskCopilotService()
 dashboard_service = DashboardService()

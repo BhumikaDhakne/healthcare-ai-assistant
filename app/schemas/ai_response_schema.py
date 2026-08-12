@@ -1,3 +1,5 @@
+from typing import Literal
+
 from pydantic import BaseModel
 
 '''
@@ -6,7 +8,13 @@ instead of free-form text.
 '''
 
 class AutomationAction(BaseModel):
-    action: str
+    action: Literal[
+        "CREATE_INCIDENT",
+        "CREATE_TICKET",
+        "NOTIFY_OWNER_TEAM",
+        "SEND_EMAIL",
+        "ESCALATE_CASE",
+    ]
     target_team: str | None = None
     message: str | None = None
 

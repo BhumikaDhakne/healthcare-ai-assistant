@@ -364,12 +364,9 @@ Supported automation actions:
 
 - CREATE_INCIDENT
 - CREATE_TICKET
-- ASSIGN_OWNER_TEAM
 - NOTIFY_OWNER_TEAM
 - SEND_EMAIL
-- UPDATE_CASE
 - ESCALATE_CASE
-- CLOSE_CASE
 
 Do not generate any automation action outside this list.
 
@@ -421,18 +418,7 @@ Only generate SEND_EMAIL when the operational knowledge or event
 context supports formal email communication as an appropriate action.
 
 
-5. ASSIGN_OWNER_TEAM
-
-Use when ownership of an existing case needs to be assigned or
-changed.
-
-
-6. UPDATE_CASE
-
-Use when an existing operational case should be updated.
-
-
-7. ESCALATE_CASE
+5. ESCALATE_CASE
 
 Use ONLY when the escalation rules above are satisfied.
 
@@ -445,14 +431,6 @@ affected.
 The retrieved operational knowledge must support the escalation
 decision or the event must contain a clearly established escalation
 condition supported by the available knowledge.
-
-
-8. CLOSE_CASE
-
-Use only when the issue is completely resolved based on the available
-information and operational knowledge.
-
-Do not close an unresolved issue.
 
 
 More than one automation action may be generated for the same event.

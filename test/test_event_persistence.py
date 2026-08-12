@@ -47,6 +47,17 @@ class FakeActionEngine:
         ]
 
 
+class FailingActionEngine:
+    def execute_actions(self, event_id, response):
+        return [
+            ActionResult(
+                action="CREATE_TICKET",
+                status="FAILED",
+                message="Action execution failed: executor unavailable.",
+            )
+        ]
+
+
 class EventPersistenceApiTests(unittest.TestCase):
     def test_post_persists_complete_event_and_get_returns_it(self):
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -83,6 +94,32 @@ class EventPersistenceApiTests(unittest.TestCase):
             self.assertEqual(persisted_event["action_results"], post_response.json()["action_results"])
             self.assertEqual(persisted_event["status"], "In Progress")
             self.assertIn("created_at", persisted_event)
+
+    def test_post_persists_event_when_all_actions_fail(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            storage_path = Path(temp_dir) / "operational_events.json"
+            persistence_service = EventPersistenceService(EventRepository(storage_path))
+
+            with (
+                patch.object(main, "ai_service", FakeAIService()),
+                patch.object(main, "action_engine", FailingActionEngine()),
+                patch.object(main, "event_persistence_service", persistence_service),
+            ):
+                response = TestClient(main.app).post(
+                    "/operational-events",
+                    json={
+                        "event_id": "TEST-EVENT-FAILED-001",
+                        "member_id": "TEST-MEMBER-001",
+                        "department": "Diagnostics",
+                        "issue": "Report delay",
+                        "event_description": "Test event description.",
+                    },
+                )
+                persisted_event = persistence_service.get_all_events()[0]
+
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(persisted_event.action_results[0].status, "FAILED")
+            self.assertEqual(persisted_event.status, "Analyzed")
 
 
 if __name__ == "__main__":
