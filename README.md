@@ -121,7 +121,7 @@ The documentation distinguishes automated tests from reported manual verificatio
 
 ## Screenshots / Demo
 
-Add synthetic-data screenshots before publishing: `docs/images/dashboard.png`, `docs/images/new-incident.png`, `docs/images/event-history.png`, `docs/images/audit-logs.png`, `docs/images/knowledge.png`, and `docs/images/ask-copilot.png`.
+Not Uploaded yet.
 
 ## Local Setup
 
